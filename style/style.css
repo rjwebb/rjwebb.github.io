@@ -106,3 +106,34 @@ h1:has(+ .post-subtitle) {
   font-size: 1.25em;
   margin-bottom: 0.6em;
 }
+
+/* Toys section on the homepage: image on the left, description on the right */
+.toy {
+  display: flex;
+  gap: 1em;
+  align-items: flex-start;
+  margin-bottom: 1.5em;
+}
+
+/* Fixed-width image column; min-width: 0 stops the image's natural pixel
+   width from overriding the flex basis. */
+.toy > a {
+  flex: 0 0 18em;
+  min-width: 0;
+}
+
+.toy-image {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.toy-text p:first-child {
+  margin-top: 0;
+}
+
+@media (max-width: 600px) {
+  .toy {
+    flex-direction: column;
+  }
+}
