@@ -145,7 +145,7 @@ function extract(html, relPath) {
   }
 
   const hasDescription = Boolean(existing);
-  const type = /^thoughts[\\/]/.test(relPath) ? "article" : "website";
+  const type = /^thoughts[\\/](?!index\.html$)/.test(relPath) ? "article" : "website";
   return { title, description, image, url: pageUrl(relPath), type, hasDescription };
 }
 
